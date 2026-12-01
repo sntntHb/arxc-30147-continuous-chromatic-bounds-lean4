@@ -1,0 +1,98 @@
+name: Verify Lean 4 Proof and Python Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '[:space:]')"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Static forbidden-pattern & zero-import check
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          src = pathlib.Path("ContinuousChromaticBounds.lean").read_text(encoding="utf-8")
+          # Check zero external imports outside comments
+          lines = []
+          in_block = False
+          for line in src.splitlines():
+              s = line.strip()
+              if "/-" in s:
+                  in_block = True
+              if "-/" in s:
+                  in_block = False
+                  continue
+              if not in_block and not s.startswith("--"):
+                  lines.append(line)
+          code = "\n".join(lines)
+          for kw in [r"\bsorry\b", r"\badmit\b", r"\baxiom\b", r"\bnative_decide\b", r"\bunsafe\b", r"^import\b"]:
+              m = re.search(kw, code, re.MULTILINE)
+              if m:
+                  print(f"FORBIDDEN PATTERN FOUND: {kw} -> {m.group(0)}")
+                  sys.exit(1)
+          print("Static check passed: zero imports, zero sorry/admit/axiom/native_decide/unsafe.")
+          PY
+
+      - name: Compile ContinuousChromaticBounds.lean
+        run: lean ContinuousChromaticBounds.lean
+
+      - name: Nonce-signed axiom soundness audit
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, tempfile, pathlib, sys
+          nonce = os.urandom(16).hex()
+          src = pathlib.Path("ContinuousChromaticBounds.lean").read_text(encoding="utf-8")
+          theorems = [
+              "ContinuousChromaticBounds.half_one_iff_max_deg_le_one",
+              "ContinuousChromaticBounds.half_two_implies_four_colorable",
+              "ContinuousChromaticBounds.five_chromatic_needs_three",
+              "ContinuousChromaticBounds.half_c_implies_chromatic_le_3c_sub_1",
+              "ContinuousChromaticBounds.chromatic_implies_half",
+              "ContinuousChromaticBounds.approximation_equivalence",
+              "ContinuousChromaticBounds.completeKPartite_tight",
+              "ContinuousChromaticBounds.turan_forest_edge_bound",
+              "ContinuousChromaticBounds.oddCycle_half_two",
+              "ContinuousChromaticBounds.completeGraph_brooks",
+              "ContinuousChromaticBounds.completeGraph_even_half",
+              "ContinuousChromaticBounds.arboricity_upper_bound",
+              "ContinuousChromaticBounds.degeneracy_upper_bound",
+          ]
+          audit = f"""
+          open Lean in
+          def __checkAxioms_{nonce} : MetaM Unit := do
+            let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+            for nm in [{", ".join("`" + t for t in theorems)}] do
+              let ax ← collectAxioms nm
+              for a in ax do
+                if !allowed.contains a then
+                  throwError "Disallowed axiom {{a}} in {{nm}}"
+            IO.println "AXIOM_AUDIT_OK_{nonce}"
+          #eval __checkAxioms_{nonce}
+          """
+          with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, encoding="utf-8") as f:
+              f.write("import Lean\n" + src + "\n" + audit)
+              tmp = f.name
+          try:
+              res = subprocess.run(["lean", tmp], capture_output=True, text=True, check=True)
+              print(res.stdout)
+              assert f"AXIOM_AUDIT_OK_{nonce}" in res.stdout
+          finally:
+              os.unlink(tmp)
+          PY
+
+      - name: Run Python exact rational verification suite
+        run: python3 verify_continuous_chromatic.py

@@ -1,0 +1,30 @@
+{
+  "title": "Continuous Chromatic Bounds on Metric Graphs Γ(G): Lean 4 Proof of ARXC-30147 Section 3.3",
+  "description": "Zero-import Lean 4.36.0 formalization and exact rational Python verification suite resolving the chromatic number bounds, inapproximability factor-3 equivalence, Turan-forest edge bound, exception-free continuous Brooks theorem, and arboricity upper bound for continuous metric graphs Γ(G) (arXiv:2501.14554v2, Section 3.3 / ARXC-30147).",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "keywords": [
+    "continuous graphs",
+    "metric graphs",
+    "chromatic number",
+    "half-metric coloring",
+    "Lean 4",
+    "formal verification",
+    "inapproximability",
+    "Brooks theorem",
+    "ARXC-30147"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2501.14554v2",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}

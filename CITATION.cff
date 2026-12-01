@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using these metadata."
+type: software
+title: "Continuous Chromatic Bounds on Metric Graphs Γ(G): Lean 4 Proof of ARXC-30147 Section 3.3"
+authors:
+  - alias: "sntntHb"
+license: MIT
+repository-code: "https://github.com/sntntHb/arxc-30147-continuous-chromatic-bounds-lean4"
+keywords:
+  - continuous graphs
+  - metric graphs
+  - chromatic number
+  - Lean 4
+  - formal verification
+  - ARXC-30147
+references:
+  - type: article
+    title: "Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems"
+    authors:
+      - family-names: "Grigoriev"
+        given-names: "Alexander"
+      - family-names: "Faulkner"
+        given-names: "Kieran"
+    year: 2025
+    identifiers:
+      - type: arxiv
+        value: "2501.14554"
