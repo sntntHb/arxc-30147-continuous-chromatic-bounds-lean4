@@ -1,9 +1,12 @@
 # Continuous Chromatic Bounds on Metric Graphs $\Gamma(G)$ (`ARXC-30147`, Section 3.3)
 
 [![Verify Lean 4 Proof and Python Suite](https://github.com/sntntHb/arxc-30147-continuous-chromatic-bounds-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/arxc-30147-continuous-chromatic-bounds-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24730091.svg)](https://doi.org/10.5281/zenodo.24730091)
 
 **Author:** `sntntHb <sntntHb@users.noreply.github.com>`  
-**Target Problem:** `ARXC-30147` — A. Grigoriev and K. Faulkner, *"Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems"* (`arXiv:2501.14554v2`), **Section 3.3 ("Approximability and bounds", lines 214–216)**.
+**Target Problem:** `ARXC-30147` — A. Grigoriev and K. Faulkner, *"Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems"* (`arXiv:2501.14554v2`), **Section 3.3 ("Approximability and bounds", lines 214–216)**.  
+**Zenodo Concept DOI (all versions):** [`10.5281/zenodo.24730091`](https://doi.org/10.5281/zenodo.24730091)  
+**Zenodo Version DOI (`v1.0.0`):** [`10.5281/zenodo.24730092`](https://doi.org/10.5281/zenodo.24730092) ([record](https://zenodo.org/records/24730092))
 
 ## Resolved Results & Scope
 
