@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or paper, please cite it using these metadata."
 type: software
-title: "Continuous Chromatic Bounds on Metric Graphs Γ(G): Lean 4 Proof of ARXC-30147 Section 3.3"
+title: "Continuous Chromatic, Independence, Covering, Planar Colouring, and Treewidth Results on Metric Graphs Γ(G): Lean 4 Proof of ARXC-30147"
 authors:
   - alias: "sntntHb"
 license: MIT

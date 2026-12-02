@@ -10,6 +10,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -70,6 +71,30 @@ jobs:
               "ContinuousChromaticBounds.completeGraph_even_half",
               "ContinuousChromaticBounds.arboricity_upper_bound",
               "ContinuousChromaticBounds.degeneracy_upper_bound",
+              "ContinuousChromaticBounds.alpha_r_le_n_of_gt_half",
+              "ContinuousChromaticBounds.alpha_r_third_approx_half_to_one",
+              "ContinuousChromaticBounds.incidence_clique_alpha_r_exact",
+              "ContinuousChromaticBounds.pendant_alpha_r_exact",
+              "ContinuousChromaticBounds.subdiv_pendant_alpha_r_exact",
+              "ContinuousChromaticBounds.alpha_plus_beta_le_2n_gt_half",
+              "ContinuousChromaticBounds.edgeless_alpha_plus_beta_eq_2n",
+              "ContinuousChromaticBounds.disjoint_intervals_sum_le",
+              "ContinuousChromaticBounds.covering_intervals_sum_ge",
+              "ContinuousChromaticBounds.small_r_cover_upper_bound",
+              "ContinuousChromaticBounds.small_r_indep_lower_bound",
+              "ContinuousChromaticBounds.small_r_indep_upper_bound",
+              "ContinuousChromaticBounds.complete_edgeList_length",
+              "ContinuousChromaticBounds.small_r_complete_exact",
+              "ContinuousChromaticBounds.pendant_beta_int_exact",
+              "ContinuousChromaticBounds.beta_r_domset_half_to_two",
+              "ContinuousChromaticBounds.beta_r_domset_ge_two",
+              "ContinuousChromaticBounds.beta_r_domset_factor2",
+              "ContinuousChromaticBounds.criterion_A1_A3_implies_half_three",
+              "ContinuousChromaticBounds.planar3tree_half_three",
+              "ContinuousChromaticBounds.paper_K4_plus_half_three",
+              "ContinuousChromaticBounds.icosahedron_half_three",
+              "ContinuousChromaticBounds.planar_triangulation_needs_three",
+              "ContinuousChromaticBounds.continuous_bramble_unbounded_of_edge",
           ]
           audit = f"""
           open Lean in
