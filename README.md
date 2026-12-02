@@ -6,6 +6,7 @@
 **Author:** `sntntHb <sntntHb@users.noreply.github.com>`  
 **Target Problem:** `ARXC-30147` — A. Grigoriev and K. Faulkner, *"Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems"* (`arXiv:2501.14554v2`), **Sections 3.1.3, 3.2.1, 3.2.4, 3.3.2, 3.3.3, and 3.4**.  
 **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.24730091`](https://doi.org/10.5281/zenodo.24730091)  
+**Zenodo Version DOI (`v2.0.0`, latest):** [`10.5281/zenodo.24741659`](https://doi.org/10.5281/zenodo.24741659) ([record](https://zenodo.org/records/24741659))  
 **Zenodo Version DOI (`v1.0.0`):** [`10.5281/zenodo.24730092`](https://doi.org/10.5281/zenodo.24730092) ([record](https://zenodo.org/records/24730092))
 
 ## Resolved Results & Scope (37 Kernel-Checked Lean 4.36.0 Theorems)

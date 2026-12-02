@@ -11,6 +11,9 @@ identifiers:
     value: "10.5281/zenodo.24730091"
     description: "Concept DOI (all versions)"
   - type: doi
+    value: "10.5281/zenodo.24741659"
+    description: "Version DOI (v2.0.0, latest)"
+  - type: doi
     value: "10.5281/zenodo.24730092"
     description: "Version DOI (v1.0.0)"
 repository-code: "https://github.com/sntntHb/arxc-30147-continuous-chromatic-bounds-lean4"
